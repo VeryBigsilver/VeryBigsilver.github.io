@@ -1,0 +1,18 @@
+.obsidian-post{font-family:"Malgun Gothic",sans-serif;font-size:16px;line-height:1.85;color:#242b35;overflow-wrap:anywhere}
+.obsidian-post .line{white-space:pre-wrap;tab-size:4;min-height:1.85em}.obsidian-post .blank{height:1.85em}
+.obsidian-post h1,.obsidian-post h2,.obsidian-post h3,.obsidian-post h4,.obsidian-post h5,.obsidian-post h6{line-height:1.65;margin-top:1.1em;margin-bottom:.4em;white-space:pre-wrap}
+.obsidian-post h2{font-size:1.65em;border-bottom:1px solid #dce3eb;padding-bottom:.25em}.obsidian-post h3{font-size:1.3em}.obsidian-post h4{font-size:1.08em}
+.obsidian-post .list-line{display:flex;gap:.5em}.obsidian-post .marker{flex-shrink:0;min-width:1em}.obsidian-post .list-line>span:last-child{min-width:0}
+.obsidian-post pre{white-space:pre;overflow:auto;padding:16px;background:#f2f5f8;border-radius:8px;tab-size:4;line-height:1.6}.obsidian-post code{font-family:Consolas,monospace;background:#f2f5f8}
+.obsidian-post .katex{font-size:1.08em;white-space:normal}.obsidian-post .katex-display{overflow-x:auto;overflow-y:hidden;padding:.4em 0;margin:.3em 0}
+.obsidian-post img{vertical-align:middle;max-width:100%;height:auto}.obsidian-post .note-link{color:#5e6680;text-decoration:underline dotted}.obsidian-post .error{background:#fff0ee;color:#9c2626}
+.obsidian-post{min-width:0}
+.obsidian-post .line,.obsidian-post h1,.obsidian-post h2,.obsidian-post h3,.obsidian-post h4,.obsidian-post h5,.obsidian-post h6{min-width:0}
+/* Inline math follows the text baseline, without a separate scroll container. */
+.obsidian-post .katex:not(.katex-display .katex){display:inline;overflow:visible;vertical-align:baseline}
+
+/* The supplied Tistory stylesheet uses dark text on a light reading surface. */
+.obsidian-post {display:block;background:#fff;padding:1.25rem;border-radius:8px;margin-top:1.5rem}
+.obsidian-post pre code {background:#f2f5f8;padding:0;font-size:inherit}
+.obsidian-post a {color:#5e6680}
+.obsidian-post a:hover {color:#343c57}

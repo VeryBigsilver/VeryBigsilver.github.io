@@ -108,14 +108,9 @@ function pop(s,quiet){
   puff.animate([{opacity:1,transform:quiet?drift:'scale(1.4)'},{opacity:0,transform:drift+' scale(.35)'}],{duration:350,easing:'ease-out'}).onfinish=()=>puff.remove()
  }
 }
-const previewWolf=location.search==='?preview=wolf'
-if(previewWolf){
- year=2026
- button.click()
-}
 function celebrate(){
  const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches
- if(!quiet&&!previewWolf){
+ if(!quiet){
   button.animate([.83,1.29,.95,1.045,1].map((v,i)=>({transform:'scale('+v+')',offset:[0,.24,.56,.77,1][i]})),{duration:570,easing:'ease-out'})
   const ring=document.createElement('aside')
   ring.style.cssText='position:fixed;left:50%;top:50%;width:90vmin;aspect-ratio:1;pointer-events:none;border:1.5vmin solid #fff6c8;border-radius:50%'
@@ -171,7 +166,6 @@ function celebrate(){
    guest.remove()
    flock.forEach(zone=>zone.inert=false)
    moving.forEach(a=>{if(a.playState==='paused')a.play()})
-   if(previewWolf)document.querySelector("main").style.visibility=""
    visiting=false
   },1350)
  }
@@ -197,7 +191,7 @@ function celebrate(){
    const before=score
    score+=points
    pop(s,quiet)
-   if(!previewWolf&&before<100&&score>=100)wolf()
+   if(before<100&&score>=100)wolf()
    if(quiet)setTimeout(()=>{paint();s.hidden=false},1400)
   }
   if(quiet){s.style.left=(12+Math.floor((i%6)/3)*48+lane*4)+'%';continue}
@@ -212,13 +206,6 @@ function celebrate(){
   const svg=s.firstChild
   const hop=()=>{if(!visiting)svg.animate([{transform:'translateY(0)'},{transform:'translateY(-29%) rotate(-6deg)'},{transform:'translateY(0)'}],{duration:480,easing:'ease-in-out'});setTimeout(hop,1800+Math.random()*4800)}
   setTimeout(hop,Math.random()*3000)
- }
- if(previewWolf){
-  const board=document.querySelector('main')
-  board.style.visibility='hidden'
-  field.inert=upper.inert=true
-  setTimeout(wolf,400)
-  return
  }
  for(let k=0;k<5;k++){
   const x=[20,78,48,12,86][k],y=[22,24,13,39,36][k]

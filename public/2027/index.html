@@ -138,7 +138,7 @@ function celebrate(){
  resize()
  addEventListener('resize',resize)
  let visiting=false
- function wolf(){
+ async function wolf(){
   visiting=true
   const flock=[upper,field]
   const moving=flock.flatMap(zone=>zone.getAnimations({subtree:true}))
@@ -146,15 +146,28 @@ function celebrate(){
   flock.forEach(zone=>zone.inert=true)
   const guest=document.createElement('figure')
   guest.setAttribute('aria-hidden','true')
-  guest.innerHTML='<svg viewBox="0 0 120 108"><path fill="#47516b" stroke="#303347" stroke-width="3" stroke-linejoin="round" d="M12 45Q2 19 10 4Q29 9 40 24Q60 17 80 24Q91 9 110 4Q118 19 108 45L117 64L106 63L112 76L99 75Q60 129 21 75L8 76L14 63L3 64Z"/><path fill="#f39899" d="M15 14L33 28L18 40ZM105 14L87 28L102 40Z"/><path fill="#909cb2" d="M13 49L35 27Q60 19 85 27L107 49L97 73L60 94L23 73Z"/><path fill="#fff5e0" d="M12 61Q34 67 45 59L60 72L75 59Q86 67 108 61Q60 145 12 61Z"/><path fill="none" stroke="#292638" stroke-width="5" stroke-linecap="round" d="M28 55Q36 42 44 54M76 54Q84 42 92 55"/><path fill="#292638" d="M49 61Q60 56 71 61Q60 81 49 61M39 73Q60 82 81 73Q60 117 39 73"/><path fill="#ff7885" d="M48 86Q60 80 72 86Q60 102 48 86"/></svg><b>ㅋㅋㅋ</b>'
+  guest.innerHTML='<svg viewBox="0 0 120 143"><g fill="#47516b" stroke="#303347" stroke-width="3"><path class="paw" d="M36 104h16v30q-1 7-16 4z"/><path class="paw" d="M68 104h16v30q-1 7-16 4z"/><ellipse cx="60" cy="97" rx="34" ry="26"/></g><ellipse cx="60" cy="105" rx="20" ry="14" fill="#fff5e0"/><path fill="#47516b" stroke="#303347" stroke-width="3" stroke-linejoin="round" d="M12 45Q2 19 10 4Q29 9 40 24Q60 17 80 24Q91 9 110 4Q118 19 108 45L117 64L106 63L112 76L99 75Q60 129 21 75L8 76L14 63L3 64Z"/><path fill="#f39899" d="M15 14L33 28L18 40ZM105 14L87 28L102 40Z"/><path fill="#909cb2" d="M13 49L35 27Q60 19 85 27L107 49L97 73L60 94L23 73Z"/><path fill="#fff5e0" d="M12 61Q34 67 45 59L60 72L75 59Q86 67 108 61Q60 145 12 61Z"/><path fill="none" stroke="#292638" stroke-width="5" stroke-linecap="round" d="M28 55Q36 42 44 54M76 54Q84 42 92 55"/><path fill="#292638" d="M49 61Q60 56 71 61Q60 81 49 61M39 73Q60 82 81 73Q60 117 39 73"/><path fill="#ff7885" d="M48 86Q60 80 72 86Q60 102 48 86"/></svg>'
   document.body.append(guest)
-  if(!quiet)guest.animate([{transform:'scale(.45)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:330,easing:'ease-out'})
+  if(!quiet){
+   const stroll=guest.animate([{transform:'translateX(calc(-50vw - 55%))'},{transform:'translateX(0)'}],{duration:1350,easing:'cubic-bezier(.25,.25,.65,1)'})
+   guest.firstChild.animate([{transform:'translateY(0)'},{transform:'translateY(-3%)'},{transform:'translateY(0)'}],{duration:225,iterations:6})
+   guest.querySelectorAll('.paw').forEach((paw,i)=>{
+    const sign=i?1:-1
+    paw.animate([0,25,0,-25,0].map(angle=>({transform:'rotate('+angle*sign+'deg)'})),{duration:450,iterations:3})
+   })
+   await stroll.finished
+  }else{
+   await guest.animate([{opacity:0},{opacity:1}],{duration:280}).finished
+  }
+  const laugh=document.createElement('b')
+  laugh.textContent='ㅋㅋㅋ'
+  guest.append(laugh)
   setTimeout(()=>{
    guest.remove()
    flock.forEach(zone=>zone.inert=false)
    moving.forEach(a=>{if(a.playState==='paused')a.play()})
    visiting=false
-  },2250)
+  },1350)
  }
  for(let i=0;i<12;i++){
   const lane=i%3, direction=lane===1?-1:1
@@ -210,6 +223,7 @@ function celebrate(){
 main{z-index:1}
 section[inert]{visibility:hidden}
 figure{position:fixed;inset:0;margin:auto;z-index:3;width:min(44vmin,216px);height:fit-content;pointer-events:none;filter:drop-shadow(0 4px 5px #48191966)}
+figure .paw{transform-box:fill-box;transform-origin:top center}
 figure svg{display:block;width:100%}
 figure b{position:absolute;bottom:98%;left:73%;font:900 min(7vmin,35px)/1 system-ui;white-space:nowrap;transform:rotate(12deg);text-shadow:0 2px 4px #581515}
 @media(prefers-reduced-motion:no-preference){

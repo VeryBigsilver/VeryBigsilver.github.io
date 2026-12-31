@@ -137,7 +137,7 @@ function celebrate(){
  new ResizeObserver(resize).observe(document.querySelector('main > div'))
  resize()
  addEventListener('resize',resize)
- const pending=new Set()
+ const herd=[]
  let visiting=false
  async function wolf(){
   visiting=true
@@ -160,19 +160,29 @@ function celebrate(){
   const follow=new ResizeObserver(place)
   follow.observe(upper)
   async function cross(exit){
-   if(quiet){
-    await guest.animate(exit?[{opacity:1},{opacity:0}]:[{opacity:0},{opacity:1}],{duration:240,fill:'forwards'}).finished
-    return
-   }
-   const center={transform:'translateX(0)'}
-   const frames=exit?[center,{transform:'translateX(calc(50vw + 65%))'}]:[{transform:'translateX(calc(-50vw - 65%))'},center]
-   const stroll=guest.animate(frames,{duration:1350,easing:exit?'ease-in':'ease-out',fill:'forwards'})
-   guest.firstChild.animate([{transform:'translateY(0)'},{transform:'translateY(-3%)'},{transform:'translateY(0)'}],{duration:225,iterations:6})
+   const duration=exit?1800:1350
+   const edge=()=>Math.ceil((innerWidth+guest.offsetWidth)/2)+12
+   const move=x=>guest.style.transform='translate3d('+x+'px,0,0)'
+   move(exit?0:-edge())
+   if(!quiet){
+   guest.firstChild.animate([{transform:'translateY(0)'},{transform:'translateY(-3%)'},{transform:'translateY(0)'}],{duration:225,iterations:duration/225})
    guest.querySelectorAll('.paw').forEach((paw,i)=>{
     const sign=(i===0||i===3)?1:-1
-    paw.animate([0,25,0,-25,0].map(angle=>({transform:'rotate('+angle*sign+'deg)'})),{duration:450,iterations:3})
+    paw.animate([0,25,0,-25,0].map(angle=>({transform:'rotate('+angle*sign+'deg)'})),{duration:450,iterations:duration/450})
    })
-   await stroll.finished
+   }
+   await new Promise(done=>{
+    let elapsed=0,last
+    function step(t){
+     if(last!==undefined)elapsed+=Math.min(50,t-last)
+     last=t
+     const p=Math.min(1,elapsed/duration)
+     move(edge()*(exit?p:p-1))
+     if(p<1)requestAnimationFrame(step)
+     else requestAnimationFrame(()=>done())
+    }
+    requestAnimationFrame(step)
+   })
   }
   await cross(false)
   const laugh=document.createElement('b')
@@ -186,11 +196,11 @@ function celebrate(){
    flock.forEach(zone=>zone.inert=false)
    moving.forEach(a=>{if(a.playState==='paused')a.play()})
    visiting=false
-   pending.forEach(refill=>refill())
+
   },1350)
  }
- for(let i=0;i<24;i++){
-  const slot=i%12, lane=slot%3, direction=lane===1?-1:1
+ for(let i=0;i<30;i++){
+  const slot=i%15, lane=slot%3, direction=lane===1?-1:1
   const s=document.createElement('article')
   s.innerHTML='<svg viewBox="0 0 80 64"><g fill="#392533"><rect x="23" y="39" width="7" height="22" rx="3"/><rect x="51" y="39" width="7" height="22" rx="3"/></g><path stroke="#ffefdb" stroke-width="2" d="M15 27Q5 16 4 28Q4 34 13 34C8 45 19 54 29 50Q39 60 48 51C62 56 72 42 65 33C74 20 62 10 54 12Q46 0 35 9Q20 5 20 17Q10 17 15 27Z"/><g fill="#392533"><ellipse cx="64" cy="30" rx="12" ry="13"/><ellipse cx="53" cy="24" rx="8" ry="5"/></g><circle cx="69" cy="28" r="2.2" fill="white"/><ellipse cx="63" cy="18" rx="10" ry="6"/></svg>'
   let points
@@ -202,40 +212,44 @@ function celebrate(){
   paint()
   s.style.top=(lane*33+32)+'%'
   s.style.transform='translateY(-100%) scaleX('+direction+')'
-  const above=i<12
+  const above=i<15
   const zone=above?upper:field
   zone.append(s)
   s.onpointerdown=e=>{if(e.button===0)s.setPointerCapture(e.pointerId)}
-  let timer,walk,cycle=0
-  function refill(){
-   if(visiting||!pending.delete(refill))return
-   clearTimeout(timer)
-   if(walk)cycle=walk.effect.getComputedTiming().currentIteration
-   paint()
-   s.hidden=false
-  }
   s.onclick=()=>{
    if(visiting||s.hidden)return
    const before=score
    score+=points
    pop(s,quiet)
    if(before<100&&score>=100)wolf()
-   pending.add(refill)
-   timer=setTimeout(refill,145)
   }
-  if(quiet){s.style.left=(2+Math.floor(slot/3)*25+lane*2)+'%';continue}
-  const duration=[8400,7200,6200][lane]
-  const path=[{left:'-20%'},{left:'100%'}]
-  walk=s.animate(direction===1?path:path.reverse(),{duration,iterations:Infinity,delay:-duration*((Math.floor(slot/3)*.25+.116+lane*.012+(above?0:.01))%1)})
-  setInterval(()=>{
-   if(visiting||s.hidden)return
-   const n=walk.effect.getComputedTiming().currentIteration
-   if(n!==cycle){cycle=n;paint()}
-  },120)
+  const offset=Math.floor(slot/3)*1080+lane*360+(above?0:180)
+  let previous=0
+  herd.push(time=>{
+   const progress=(time+offset)%5400
+   if(progress<previous){
+    paint()
+    s.hidden=false
+   }
+   previous=progress
+   const x=progress/45-20
+   s.style.left=(direction===1?x:80-x)+'%'
+  })
+  if(quiet)continue
   const svg=s.firstChild
   const hop=()=>{if(!visiting)svg.animate([{transform:'translateY(0)'},{transform:'translateY(-29%) rotate(-6deg)'},{transform:'translateY(0)'}],{duration:480,easing:'ease-in-out'});setTimeout(hop,1800+Math.random()*4800)}
   setTimeout(hop,Math.random()*3000)
  }
+ let clock=0,lastFrame
+ function advance(t){
+  if(!visiting){
+   if(lastFrame!==undefined)clock+=Math.max(0,Math.min(50,t-lastFrame))*(quiet ? .6 : 1)
+   for(const update of herd)update(clock)
+  }
+  lastFrame=t
+  requestAnimationFrame(advance)
+ }
+ advance(performance.now())
  for(let k=0;k<5;k++){
   const x=[20,78,48,12,86][k],y=[22,24,13,39,36][k]
   for(let j=0;j<38;j++){

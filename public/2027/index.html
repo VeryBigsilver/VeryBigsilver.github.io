@@ -137,6 +137,7 @@ function celebrate(){
  new ResizeObserver(resize).observe(document.querySelector('main > div'))
  resize()
  addEventListener('resize',resize)
+ const pending=new Set()
  let visiting=false
  async function wolf(){
   visiting=true
@@ -185,10 +186,11 @@ function celebrate(){
    flock.forEach(zone=>zone.inert=false)
    moving.forEach(a=>{if(a.playState==='paused')a.play()})
    visiting=false
+   pending.forEach(refill=>refill())
   },1350)
  }
- for(let i=0;i<16;i++){
-  const slot=i%8, lane=slot%3, direction=lane===1?-1:1
+ for(let i=0;i<24;i++){
+  const slot=i%12, lane=slot%3, direction=lane===1?-1:1
   const s=document.createElement('article')
   s.innerHTML='<svg viewBox="0 0 80 64"><g fill="#392533"><rect x="23" y="39" width="7" height="22" rx="3"/><rect x="51" y="39" width="7" height="22" rx="3"/></g><path stroke="#ffefdb" stroke-width="2" d="M15 27Q5 16 4 28Q4 34 13 34C8 45 19 54 29 50Q39 60 48 51C62 56 72 42 65 33C74 20 62 10 54 12Q46 0 35 9Q20 5 20 17Q10 17 15 27Z"/><g fill="#392533"><ellipse cx="64" cy="30" rx="12" ry="13"/><ellipse cx="53" cy="24" rx="8" ry="5"/></g><circle cx="69" cy="28" r="2.2" fill="white"/><ellipse cx="63" cy="18" rx="10" ry="6"/></svg>'
   let points
@@ -200,26 +202,35 @@ function celebrate(){
   paint()
   s.style.top=(lane*33+32)+'%'
   s.style.transform='translateY(-100%) scaleX('+direction+')'
-  const above=i<8
+  const above=i<12
   const zone=above?upper:field
   zone.append(s)
   s.onpointerdown=e=>{if(e.button===0)s.setPointerCapture(e.pointerId)}
+  let timer,walk,cycle=0
+  function refill(){
+   if(visiting||!pending.delete(refill))return
+   clearTimeout(timer)
+   if(walk)cycle=walk.effect.getComputedTiming().currentIteration
+   paint()
+   s.hidden=false
+  }
   s.onclick=()=>{
    if(visiting||s.hidden)return
    const before=score
    score+=points
    pop(s,quiet)
    if(before<100&&score>=100)wolf()
-   if(quiet)setTimeout(()=>{paint();s.hidden=false},1400)
+   pending.add(refill)
+   timer=setTimeout(refill,145)
   }
-  if(quiet){s.style.left=(7+Math.floor(slot/3)*31+lane*4)+'%';continue}
+  if(quiet){s.style.left=(2+Math.floor(slot/3)*25+lane*2)+'%';continue}
   const duration=[8400,7200,6200][lane]
   const path=[{left:'-20%'},{left:'100%'}]
-  const walk=s.animate(direction===1?path:path.reverse(),{duration,iterations:Infinity,delay:-duration*((Math.floor(slot/3)/(lane===2?2:3)+.175+lane*.024+(above?0:.022))%1)})
-  let cycle=0
+  walk=s.animate(direction===1?path:path.reverse(),{duration,iterations:Infinity,delay:-duration*((Math.floor(slot/3)*.25+.116+lane*.012+(above?0:.01))%1)})
   setInterval(()=>{
+   if(visiting||s.hidden)return
    const n=walk.effect.getComputedTiming().currentIteration
-   if(n!==cycle){cycle=n;paint();s.hidden=false}
+   if(n!==cycle){cycle=n;paint()}
   },120)
   const svg=s.firstChild
   const hop=()=>{if(!visiting)svg.animate([{transform:'translateY(0)'},{transform:'translateY(-29%) rotate(-6deg)'},{transform:'translateY(0)'}],{duration:480,easing:'ease-in-out'});setTimeout(hop,1800+Math.random()*4800)}

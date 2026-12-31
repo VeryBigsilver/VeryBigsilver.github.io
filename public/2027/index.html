@@ -137,6 +137,25 @@ function celebrate(){
  new ResizeObserver(resize).observe(document.querySelector('main > div'))
  resize()
  addEventListener('resize',resize)
+ let visiting=false
+ function wolf(){
+  visiting=true
+  const flock=[upper,field]
+  const moving=flock.flatMap(zone=>zone.getAnimations({subtree:true}))
+  moving.forEach(a=>a.pause())
+  flock.forEach(zone=>zone.inert=true)
+  const guest=document.createElement('figure')
+  guest.setAttribute('aria-hidden','true')
+  guest.innerHTML='<svg viewBox="0 0 120 108"><path fill="#47516b" stroke="#303347" stroke-width="3" stroke-linejoin="round" d="M12 45Q2 19 10 4Q29 9 40 24Q60 17 80 24Q91 9 110 4Q118 19 108 45L117 64L106 63L112 76L99 75Q60 129 21 75L8 76L14 63L3 64Z"/><path fill="#f39899" d="M15 14L33 28L18 40ZM105 14L87 28L102 40Z"/><path fill="#909cb2" d="M13 49L35 27Q60 19 85 27L107 49L97 73L60 94L23 73Z"/><path fill="#fff5e0" d="M12 61Q34 67 45 59L60 72L75 59Q86 67 108 61Q60 145 12 61Z"/><path fill="none" stroke="#292638" stroke-width="5" stroke-linecap="round" d="M28 55Q36 42 44 54M76 54Q84 42 92 55"/><path fill="#292638" d="M49 61Q60 56 71 61Q60 81 49 61M39 73Q60 82 81 73Q60 117 39 73"/><path fill="#ff7885" d="M48 86Q60 80 72 86Q60 102 48 86"/></svg><b>ㅋㅋㅋ</b>'
+  document.body.append(guest)
+  if(!quiet)guest.animate([{transform:'scale(.45)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:330,easing:'ease-out'})
+  setTimeout(()=>{
+   guest.remove()
+   flock.forEach(zone=>zone.inert=false)
+   moving.forEach(a=>{if(a.playState==='paused')a.play()})
+   visiting=false
+  },2250)
+ }
  for(let i=0;i<12;i++){
   const lane=i%3, direction=lane===1?-1:1
   const s=document.createElement('article')
@@ -155,9 +174,11 @@ function celebrate(){
   zone.append(s)
   s.onpointerdown=e=>{if(e.button===0)s.setPointerCapture(e.pointerId)}
   s.onclick=()=>{
-   if(s.hidden)return
+   if(visiting||s.hidden)return
+   const before=score
    score+=points
    pop(s,quiet)
+   if(before<100&&score>=100)wolf()
    if(quiet)setTimeout(()=>{paint();s.hidden=false},1400)
   }
   if(quiet){s.style.left=(12+Math.floor((i%6)/3)*48+lane*4)+'%';continue}
@@ -170,7 +191,7 @@ function celebrate(){
    if(n!==cycle){cycle=n;paint();s.hidden=false}
   },120)
   const svg=s.firstChild
-  const hop=()=>{svg.animate([{transform:'translateY(0)'},{transform:'translateY(-29%) rotate(-6deg)'},{transform:'translateY(0)'}],{duration:480,easing:'ease-in-out'});setTimeout(hop,1800+Math.random()*4800)}
+  const hop=()=>{if(!visiting)svg.animate([{transform:'translateY(0)'},{transform:'translateY(-29%) rotate(-6deg)'},{transform:'translateY(0)'}],{duration:480,easing:'ease-in-out'});setTimeout(hop,1800+Math.random()*4800)}
   setTimeout(hop,Math.random()*3000)
  }
  for(let k=0;k<5;k++){
@@ -187,6 +208,14 @@ function celebrate(){
 </script>
 <style>
 main{z-index:1}
+section[inert]{visibility:hidden}
+figure{position:fixed;inset:0;margin:auto;z-index:3;width:min(44vmin,216px);height:fit-content;pointer-events:none;filter:drop-shadow(0 4px 5px #48191966)}
+figure svg{display:block;width:100%}
+figure b{position:absolute;bottom:98%;left:73%;font:900 min(7vmin,35px)/1 system-ui;white-space:nowrap;transform:rotate(12deg);text-shadow:0 2px 4px #581515}
+@media(prefers-reduced-motion:no-preference){
+ figure b{animation:chuckle .22s ease-in-out infinite alternate}
+ @keyframes chuckle{to{transform:translateY(-18%) rotate(6deg)}}
+}
 section,i{position:fixed;pointer-events:none}
 section{inset:50% env(safe-area-inset-right) max(1%,env(safe-area-inset-bottom)) env(safe-area-inset-left);overflow:hidden;container-type:size}
 section.upper{top:max(1%,env(safe-area-inset-top))}

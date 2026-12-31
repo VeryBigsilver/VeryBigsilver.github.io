@@ -146,13 +146,13 @@ function celebrate(){
   flock.forEach(zone=>zone.inert=true)
   const guest=document.createElement('figure')
   guest.setAttribute('aria-hidden','true')
-  guest.innerHTML='<svg viewBox="0 0 120 143"><g fill="#47516b" stroke="#303347" stroke-width="3"><path class="paw" d="M36 104h16v30q-1 7-16 4z"/><path class="paw" d="M68 104h16v30q-1 7-16 4z"/><ellipse cx="60" cy="97" rx="34" ry="26"/></g><ellipse cx="60" cy="105" rx="20" ry="14" fill="#fff5e0"/><path fill="#47516b" stroke="#303347" stroke-width="3" stroke-linejoin="round" d="M12 45Q2 19 10 4Q29 9 40 24Q60 17 80 24Q91 9 110 4Q118 19 108 45L117 64L106 63L112 76L99 75Q60 129 21 75L8 76L14 63L3 64Z"/><path fill="#f39899" d="M15 14L33 28L18 40ZM105 14L87 28L102 40Z"/><path fill="#909cb2" d="M13 49L35 27Q60 19 85 27L107 49L97 73L60 94L23 73Z"/><path fill="#fff5e0" d="M12 61Q34 67 45 59L60 72L75 59Q86 67 108 61Q60 145 12 61Z"/><path fill="none" stroke="#292638" stroke-width="5" stroke-linecap="round" d="M28 55Q36 42 44 54M76 54Q84 42 92 55"/><path fill="#292638" d="M49 61Q60 56 71 61Q60 81 49 61M39 73Q60 82 81 73Q60 117 39 73"/><path fill="#ff7885" d="M48 86Q60 80 72 86Q60 102 48 86"/></svg>'
+  guest.innerHTML='<svg viewBox="0 0 220 134" xmlns="http://www.w3.org/2000/svg"><g stroke="#303347" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path fill="#73819c" d="M70 58C40 64 32 36 5 43Q11 50 11 58L5 56Q17 108 67 83Z"/><path fill="#fff5e0" stroke="none" d="M8 45Q20 44 30 54L24 54L34 65L25 63L31 77Q17 70 8 60L13 61Q13 53 8 45"/><g fill="#47516b"><path class="paw" d="M77 82L94 82L90 116Q101 116 100 126H78L75 105Z"/><path class="paw" d="M139 80H155L159 115Q170 116 168 126H145Z"/></g><path fill="#8796af" d="M55 78Q53 50 85 49L115 48Q132 47 145 28L161 46L154 83Q148 108 118 100H79Q54 100 55 78Z"/><path fill="#fff5e0" stroke="none" d="M77 89Q113 97 128 77L151 70Q151 102 118 98L82 98Z"/><g fill="#8796af"><path class="paw" d="M59 78Q56 95 50 102L52 128H74Q75 118 64 117L65 109Q85 98 84 84"/><path class="paw" d="M120 83L123 128H146Q146 117 135 117L139 90"/></g><path fill="#47516b" d="M157 30L180 6L182 39Z"/><path fill="#8796af" d="M132 38L126 6Q142 10 154 24Q181 19 188 44L213 48Q209 75 172 76L161 90L157 82L144 94L145 80L128 87L134 71L117 73L126 57L113 56Z"/><path fill="#ffaaaa" stroke="none" d="M134 31L131 13L148 27Z"/><path fill="#fff5e0" stroke="none" d="M138 54Q152 63 178 51L188 46L211 50Q207 73 171 74L162 86L157 78L146 90L149 74L134 81L142 67L128 69Z"/><path fill="#292638" d="M201 47Q209 43 216 48Q216 56 208 58Z"/><path fill="none" stroke-width="4" d="M163 43Q169 33 176 42"/><path fill="#292638" d="M169 57Q184 65 203 59Q179 80 169 57Z"/><path fill="#ff8092" stroke="none" d="M175 64Q181 62 190 66Q182 71 175 64"/></g></svg>'
   document.body.append(guest)
   if(!quiet){
    const stroll=guest.animate([{transform:'translateX(calc(-50vw - 55%))'},{transform:'translateX(0)'}],{duration:1350,easing:'cubic-bezier(.25,.25,.65,1)'})
    guest.firstChild.animate([{transform:'translateY(0)'},{transform:'translateY(-3%)'},{transform:'translateY(0)'}],{duration:225,iterations:6})
    guest.querySelectorAll('.paw').forEach((paw,i)=>{
-    const sign=i?1:-1
+    const sign=(i===0||i===3)?1:-1
     paw.animate([0,25,0,-25,0].map(angle=>({transform:'rotate('+angle*sign+'deg)'})),{duration:450,iterations:3})
    })
    await stroll.finished
@@ -222,10 +222,10 @@ function celebrate(){
 <style>
 main{z-index:1}
 section[inert]{visibility:hidden}
-figure{position:fixed;inset:0;margin:auto;z-index:3;width:min(44vmin,216px);height:fit-content;pointer-events:none;filter:drop-shadow(0 4px 5px #48191966)}
+figure{position:fixed;inset:0;margin:auto;z-index:3;width:min(62vmin,312px);height:fit-content;pointer-events:none;filter:drop-shadow(0 4px 5px #48191966)}
 figure .paw{transform-box:fill-box;transform-origin:top center}
 figure svg{display:block;width:100%}
-figure b{position:absolute;bottom:98%;left:73%;font:900 min(7vmin,35px)/1 system-ui;white-space:nowrap;transform:rotate(12deg);text-shadow:0 2px 4px #581515}
+figure b{position:absolute;bottom:97%;left:78%;font:900 min(7vmin,35px)/1 system-ui;white-space:nowrap;transform:rotate(12deg);text-shadow:0 2px 4px #581515}
 @media(prefers-reduced-motion:no-preference){
  figure b{animation:chuckle .22s ease-in-out infinite alternate}
  @keyframes chuckle{to{transform:translateY(-18%) rotate(6deg)}}

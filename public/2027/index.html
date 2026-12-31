@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>goodbye!</title>
 <style>
-body{margin:0;background:#b73d35;color:#fff6df;height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden;user-select:none;-webkit-user-select:none}
+body{touch-action:manipulation;margin:0;background:#b73d35;color:#fff6df;height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden;user-select:none;-webkit-user-select:none}
 main{position:relative;font-size:min(34vw,50vh,18rem)}
 div{position:absolute;bottom:100%;width:100%;text-align:center;font:bold italic .24em Georgia,serif;letter-spacing:-.045em}
 button{display:block;border:none;background:none;color:inherit;padding:0 .1em 0 .04em;appearance:none;font:900 1em/1 Arial,sans-serif;letter-spacing:-.06em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -56,10 +56,11 @@ result.onclick=()=>{
  dialog.showModal()
 }
 let year=2000
-button.onclick=()=>{
+document.body.onclick=()=>{
  if(year>=2027)return
  button.textContent=++year
  if(year!==2027)return
+ document.body.onclick=null
  button.disabled=true
  result.hidden=false
  setTimeout(()=>{result.disabled=false},7000)

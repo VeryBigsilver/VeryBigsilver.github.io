@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>goodbye!</title>
+<style>
+body{margin:0;background:#b73d35;color:#fff6df;height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden;user-select:none;-webkit-user-select:none}
+main{position:relative;font-size:min(34vw,50vh,18rem)}
+div{position:absolute;bottom:100%;width:100%;text-align:center;font:bold italic .24em Georgia,serif;letter-spacing:-.045em}
+button{display:block;border:none;background:none;color:inherit;padding:0 .1em 0 .04em;appearance:none;font:900 1em/1 Arial,sans-serif;letter-spacing:-.06em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid currentColor}
+button:active{transform:scale(.96)}
+button:disabled{opacity:1;cursor:default;transform:none;-webkit-text-fill-color:currentColor}
+</style>
+<main><div>goodbye!</div><button type="button" aria-live="polite">2000</button><button id="result" hidden disabled>결과보기</button></main>
+<dialog aria-labelledby="intro" aria-describedby="wish total">
+<header id="intro">안녕하세요. 새해 복 많이 받으시길 바라며,<br>당신의 운세는 다음과 같습니다.</header>
+<p id="wish"></p><small id="total"></small>
+<form method="dialog"><button autofocus>닫기</button></form>
+</dialog>
+<style>
+#result,dialog button{font:700 16px/1.4 system-ui;letter-spacing:0;border-radius:30px;padding:11px 25px;margin:auto;background:#fff6df;color:#962f2b}
+#result{position:absolute;top:100%;left:0;right:0;white-space:nowrap}
+#result[hidden]{display:none}
+#result:disabled{opacity:.53}
+dialog{width:min(390px,84vw);padding:26px 3vw;max-height:78dvh;border:0;border-radius:22px;text-align:center;word-break:keep-all;text-wrap:balance;color:#712622;background:#fff6df;font:16px/1.65 system-ui}
+dialog::backdrop{background:#380f0dc9}
+dialog button{background:#a93731;color:white;margin-top:16px}
+#wish{font-size:1.22rem;font-weight:700}
+#total{font-size:14px}
+@media(max-height:500px){main:has(#result:not([hidden])){transform:translateY(-6dvh)}}
+</style>
+<script>
+const button=document.querySelector('button')
+const fortunes=["올해는 빈칸이 행운이에요. 일정이 비어 있는 날, 반가운 초대가 찾아올 거예요.","먼저 건넨 안부 한마디가 오래 이어질 우정의 시작이 돼요.","가볍게 시작한 취미가 어느새 누군가에게 가르쳐 줄 만큼 자라요.","늘 지나치던 골목에서 단골로 삼고 싶은 가게를 발견할 거예요.","한때 접어 둔 계획에 꼭 맞는 동료가 나타나요.","당신이 무심코 건넨 친절이 뜻밖의 날에 따뜻한 응원으로 돌아와요.","올해 찍은 사진 한 장이 두고두고 웃게 해 줄 보물이 돼요.","어렵게만 느껴지던 일이 문득 손에 익어 콧노래가 나올 거예요.","오래 기다린 답장이 기분 좋은 소식을 품고 찾아와요.","친구와 나눈 농담 하나가 정말 떠나게 될 여행의 출발점이 돼요.","잠깐의 산책 끝에 풀리지 않던 고민의 실마리가 보여요.","조용히 쌓아 온 노력을 알아보고 이름을 불러 줄 사람이 있어요.","좋아하는 음식을 함께 먹으며 서먹했던 마음이 사르르 녹아요.","용기 내어 보여 준 첫 작품에 첫 번째 팬이 생겨요.","책 한 권에서 지금의 당신에게 꼭 필요한 문장을 만날 거예요.","작은 저금통이 가득 차듯 소소한 기쁨이 모여 오랜 소원 하나를 이뤄 줘요.","올해는 당신의 엉뚱한 생각에 잘 어울리는 무대가 생겨요.","잘 쉬고 난 아침에 다시 해 보고 싶은 일이 떠오를 거예요.","낯선 자리에서 웃음의 타이밍이 딱 맞는 사람을 만나요.","직접 만든 무언가가 소중한 사람의 하루를 환하게 밝혀요.","먼저 손을 내밀면 기꺼이 함께해 줄 든든한 편이 생겨요.","예정보다 늦어진 덕분에 더 멋진 풍경을 마주할 날이 있어요.","올해 배운 작은 기술 하나가 바쁜 날마다 시간을 선물해 줘요.","좋아한다고 솔직하게 말한 덕분에 취향이 꼭 맞는 선물을 받아요.","한 걸음씩 걷다 보면 작년엔 멀어 보이던 곳에 서 있게 돼요.","우연히 다시 들은 노래가 잊고 지낸 꿈을 깨워 줄 거예요.","올해 마지막 날에는 함께 축하할 일이 두 손 가득할 거예요."]
+const result=document.querySelector('#result'),dialog=document.querySelector('dialog')
+let score=0
+result.onclick=()=>{
+ const index=score%27
+ document.querySelector('#wish').textContent=fortunes[index]
+ document.querySelector('#total').textContent='총 '+score+'점 · 27로 나눈 나머지 '+index
+ dialog.showModal()
+}
+let year=2000
+button.onclick=()=>{
+ if(year>=2027)return
+ button.textContent=++year
+ if(year!==2027)return
+ button.disabled=true
+ result.hidden=false
+ setTimeout(()=>{result.disabled=false},7000)
+ document.title=document.querySelector('main > div').textContent='hello!'
+ celebrate()
+}
+function coat(p){
+ return p<.86?'white':p<.94?'#ff303e':p<.98?'#ff94ce':p<.996?'#ffd029':'url(#rainbow)'
+}
+let audio
+function baa(){
+ try{
+  audio ||= new (window.AudioContext||window.webkitAudioContext)()
+  if(audio.state!=='running')audio.resume().catch(()=>{})
+  const t=audio.currentTime,voice=audio.createOscillator(),vol=audio.createGain()
+  voice.type='sawtooth'
+  const base=280+Math.random()*54
+  for(let j=0;j<=56;j++){
+   const x=j/56, wobble=Math.sin(30*x+4*x*x)
+   voice.frequency.linearRampToValueAtTime(base*(.83+.28*Math.sin(Math.PI*Math.pow(x,.65))+.058*wobble-.16*x),t+j*.01)
+   vol.gain.linearRampToValueAtTime(.28*Math.min(1,x*17,(1-x)*6)*(1+.24*wobble),t+j*.01)
+  }
+  for(const [hz,q,gain] of [[680,4,1],[1560,6,.84],[2540,7,.48]]){
+   const f=audio.createBiquadFilter(),g=audio.createGain()
+   f.type='bandpass'; f.Q.value=q;g.gain.value=gain
+   f.frequency.setValueAtTime(hz*.66,t)
+   f.frequency.linearRampToValueAtTime(hz,t+.095)
+   f.frequency.linearRampToValueAtTime(hz*.89,t+.56)
+   voice.connect(f).connect(g).connect(vol)
+  }
+  vol.connect(audio.destination)
+  voice.start(t);voice.stop(t+.57)
+ }catch{}
+}
+function pop(s,quiet){
+ const box=s.firstChild.getBoundingClientRect()
+ s.hidden=true
+ baa()
+ for(let j=0;j<10;j++){
+  const puff=document.createElement('i'),a=j*Math.PI/5
+  puff.style.cssText='background:#fff6df;width:12px;left:'+(box.x+box.width/2-6)+'px;top:'+(box.y+box.height/2-6)+'px'
+  document.body.append(puff)
+  const r=box.width*(quiet?.25:.7)
+  const drift='translate('+r*Math.cos(a)+'px,'+r*Math.sin(a)+'px)'
+  puff.animate([{opacity:1,transform:quiet?drift:'scale(1.4)'},{opacity:0,transform:drift+' scale(.35)'}],{duration:350,easing:'ease-out'}).onfinish=()=>puff.remove()
+ }
+}
+function celebrate(){
+ const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches
+ if(!quiet){
+  button.animate([.83,1.29,.95,1.045,1].map((v,i)=>({transform:'scale('+v+')',offset:[0,.24,.56,.77,1][i]})),{duration:570,easing:'ease-out'})
+  const ring=document.createElement('aside')
+  ring.style.cssText='position:fixed;left:50%;top:50%;width:90vmin;aspect-ratio:1;pointer-events:none;border:1.5vmin solid #fff6c8;border-radius:50%'
+  document.body.append(ring)
+  ring.animate([{transform:'translate(-50%,-50%) scale(.16)',opacity:.94},{transform:'translate(-50%,-50%) scale(1.52)',opacity:0}],{duration:620,easing:'ease-out'}).onfinish=()=>ring.remove()
+  for(let j=0;j<108;j++){
+   const spark=document.createElement('i'),angle=j*137.51,r=31+Math.random()*48
+   spark.style.cssText='left:50%;top:50%;width:'+(1+Math.random()*6)+'vmin;height:.78vmin;border-radius:1em;background:'+['#fff9dd','#ffcb37','#ff94ac','#a4ffe6'][j%4]
+   document.body.append(spark)
+   const ray='rotate('+angle+'deg) translateX('
+   spark.animate([{transform:ray+'7vmin)',opacity:1},{transform:ray+r*.8+'vmin)',opacity:1,offset:.62},{transform:ray+r+'vmin) scale(.1)',opacity:0}],{duration:470+Math.random()*470,easing:'ease-out'}).onfinish=()=>spark.remove()
+  }
+ }
+ const field=document.createElement('section')
+ field.setAttribute('aria-hidden','true')
+ field.innerHTML='<svg width="0" height="0"><defs><linearGradient id="rainbow" x2="1" y2=".5"><stop stop-color="#ff3555"/><stop offset=".25" stop-color="#ffaf20"/><stop offset=".4" stop-color="#ffef46"/><stop offset=".6" stop-color="#45ec99"/><stop offset=".8" stop-color="#55caff"/><stop offset="1" stop-color="#c57aff"/></linearGradient></defs></svg>'
+ document.body.append(field)
+ function resize(){field.style.top=result.getBoundingClientRect().bottom+'px'}
+ resize()
+ addEventListener('resize',resize)
+ for(let i=0;i<12;i++){
+  const lane=i%3, direction=lane===1?-1:1
+  const s=document.createElement('article')
+  s.innerHTML='<svg viewBox="0 0 80 64"><g fill="#392533"><rect x="23" y="39" width="7" height="22" rx="3"/><rect x="51" y="39" width="7" height="22" rx="3"/></g><path stroke="#ffefdb" stroke-width="2" d="M15 27Q5 16 4 28Q4 34 13 34C8 45 19 54 29 50Q39 60 48 51C62 56 72 42 65 33C74 20 62 10 54 12Q46 0 35 9Q20 5 20 17Q10 17 15 27Z"/><g fill="#392533"><ellipse cx="64" cy="30" rx="12" ry="13"/><ellipse cx="53" cy="24" rx="8" ry="5"/></g><circle cx="69" cy="28" r="2.2" fill="white"/><ellipse cx="63" cy="18" rx="10" ry="6"/></svg>'
+  let points
+  const paint=()=>{
+   const color=coat(Math.random())
+   s.style.fill=color
+   points={white:1,'#ff303e':2,'#ff94ce':3,'#ffd029':5,'url(#rainbow)':9}[color]
+  }
+  paint()
+  s.style.top=(lane*33+32)+'%'
+  s.style.transform='translateY(-100%) scaleX('+direction+')'
+  field.append(s)
+  s.onpointerdown=e=>{if(e.button===0)s.setPointerCapture(e.pointerId)}
+  s.onclick=()=>{
+   if(s.hidden)return
+   score+=points
+   pop(s,quiet)
+   if(quiet)setTimeout(()=>{paint();s.hidden=false},1400)
+  }
+  if(quiet){s.style.left=(5+Math.floor(i/3)*24+lane*2)+'%';continue}
+  const duration=[8400,7200,6200][lane]
+  const path=[{left:'-20%'},{left:'100%'}]
+  const walk=s.animate(direction===1?path:path.reverse(),{duration,iterations:Infinity,delay:-duration*((i/3*.75+.12)%1)})
+  let cycle=0
+  setInterval(()=>{
+   const n=walk.effect.getComputedTiming().currentIteration
+   if(n!==cycle){cycle=n;paint();s.hidden=false}
+  },120)
+  const svg=s.firstChild
+  const hop=()=>{svg.animate([{transform:'translateY(0)'},{transform:'translateY(-29%) rotate(-6deg)'},{transform:'translateY(0)'}],{duration:480,easing:'ease-in-out'});setTimeout(hop,1800+Math.random()*4800)}
+  setTimeout(hop,Math.random()*3000)
+ }
+ for(let k=0;k<5;k++){
+  const x=[20,78,48,12,86][k],y=[22,24,13,39,36][k]
+  for(let j=0;j<38;j++){
+   const p=document.createElement('i'),a=j*2.4,r=6+Math.random()*14
+   p.style.cssText='left:'+x+'%;top:'+y+'%;background:'+['#fff7da','#ffd346','#ff95b8','#8affee'][k%4]
+   document.body.append(p)
+   const end='translate('+r*Math.cos(a)+'vmin,'+r*Math.sin(a)+'vmin)'
+   p.animate([{transform:quiet?end:'scale(.2)',opacity:1},{transform:end,opacity:1,offset:.65},{transform:quiet?end:end+' translateY(4vmin) scale(.1)',opacity:0}],{duration:1050+Math.random()*500,delay:240+k*280,fill:'none',easing:'ease-out'}).onfinish=()=>p.remove()
+  }
+ }
+}
+</script>
+<style>
+main{z-index:1}
+section,i{position:fixed;pointer-events:none}
+section{inset:50% 0 1%;overflow:hidden;container-type:size}
+article::before{content:"";position:absolute;inset:-25% -7% -5%;min-height:44px;min-width:44px}
+article{pointer-events:auto;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;position:absolute;width:min(18cqw,30cqh,90px)}
+article svg{display:block}
+i{width:clamp(3px,.65vmin,8px);aspect-ratio:1;border-radius:50%;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+rect{transform-box:fill-box;transform-origin:top center;animation:step .19s ease-in-out infinite alternate}
+rect+rect{animation-direction:alternate-reverse}
+@keyframes step{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+}
+</style>
+</html>

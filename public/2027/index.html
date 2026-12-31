@@ -27,18 +27,32 @@ dialog{width:min(390px,84vw);padding:26px 3vw;max-height:78dvh;border:0;border-r
 dialog::backdrop{background:#380f0dc9}
 dialog button{background:#a93731;color:white;margin-top:16px}
 #wish{font-size:1.22rem;font-weight:700}
+#wish.rainbow{color:#742493;width:fit-content;margin:1em auto}
+@supports (background-clip:text){
+ @media (forced-colors:none){
+  #wish.rainbow{background:linear-gradient(90deg,#bc1237,#ad4800,#866100,#00734b,#0355ae,#5926ae,#aa1578);background-clip:text;color:transparent}
+ }
+}
 #total{font-size:14px}
 @media(max-height:500px){main:has(#result:not([hidden])){transform:translateY(-6dvh)}}
 </style>
 <script>
 const button=document.querySelector('button')
-const fortunes=["올해는 빈칸이 행운이에요. 일정이 비어 있는 날, 반가운 초대가 찾아올 거예요.","먼저 건넨 안부 한마디가 오래 이어질 우정의 시작이 돼요.","가볍게 시작한 취미가 어느새 누군가에게 가르쳐 줄 만큼 자라요.","늘 지나치던 골목에서 단골로 삼고 싶은 가게를 발견할 거예요.","한때 접어 둔 계획에 꼭 맞는 동료가 나타나요.","당신이 무심코 건넨 친절이 뜻밖의 날에 따뜻한 응원으로 돌아와요.","올해 찍은 사진 한 장이 두고두고 웃게 해 줄 보물이 돼요.","어렵게만 느껴지던 일이 문득 손에 익어 콧노래가 나올 거예요.","오래 기다린 답장이 기분 좋은 소식을 품고 찾아와요.","친구와 나눈 농담 하나가 정말 떠나게 될 여행의 출발점이 돼요.","잠깐의 산책 끝에 풀리지 않던 고민의 실마리가 보여요.","조용히 쌓아 온 노력을 알아보고 이름을 불러 줄 사람이 있어요.","좋아하는 음식을 함께 먹으며 서먹했던 마음이 사르르 녹아요.","용기 내어 보여 준 첫 작품에 첫 번째 팬이 생겨요.","책 한 권에서 지금의 당신에게 꼭 필요한 문장을 만날 거예요.","작은 저금통이 가득 차듯 소소한 기쁨이 모여 오랜 소원 하나를 이뤄 줘요.","올해는 당신의 엉뚱한 생각에 잘 어울리는 무대가 생겨요.","잘 쉬고 난 아침에 다시 해 보고 싶은 일이 떠오를 거예요.","낯선 자리에서 웃음의 타이밍이 딱 맞는 사람을 만나요.","직접 만든 무언가가 소중한 사람의 하루를 환하게 밝혀요.","먼저 손을 내밀면 기꺼이 함께해 줄 든든한 편이 생겨요.","예정보다 늦어진 덕분에 더 멋진 풍경을 마주할 날이 있어요.","올해 배운 작은 기술 하나가 바쁜 날마다 시간을 선물해 줘요.","좋아한다고 솔직하게 말한 덕분에 취향이 꼭 맞는 선물을 받아요.","한 걸음씩 걷다 보면 작년엔 멀어 보이던 곳에 서 있게 돼요.","우연히 다시 들은 노래가 잊고 지낸 꿈을 깨워 줄 거예요.","올해 마지막 날에는 함께 축하할 일이 두 손 가득할 거예요."]
+const fortunes=["늦잠 자도 제시간에 도착함","A0 맞을 줄 알았는데 A+ 맞음","버스 놓친 줄 알았는데 바로 다음 차 옴","환승하러 내려가자마자 지하철 문 열림","사람 꽉 찬 지하철에서 내 앞자리만 비어 있음","우산 안 챙겼는데 실내에 들어가자마자 비 옴","세탁기 돌리기 직전에 주머니에서 만 원 발견함","장 보러 갔는데 사려던 게 마침 할인 중임","사려던 간식이 마침 오늘부터 1+1임","배달 예상 시간 40분인데 20분 만에 옴","처음 들어간 식당인데 내 입맛에 딱 맞음","빵집에 들어갔는데 좋아하는 빵이 막 나옴","귤 아무거나 집었는데 그게 제일 달았음","보고 싶던 사람에게 먼저 안부 연락이 옴","마지막으로 찍은 답이 맞음","시험 직전에 본 페이지에서 문제 나옴","잃어버린 줄 알았던 물건을 뜻밖의 곳에서 찾음","저장 안 하고 창 닫았는데 자동 저장 돼 있음","코드를 고치려고 열었는데 오타 하나가 범인이었음","최고의 운세를 뽑음","집에 가는 길에 우연히 멋진 노을을 봄","랜덤 굿즈 하나만 샀는데 최애 나옴","사진 한 장만 찍었는데 아무도 눈 안 감음","오랜만에 만난 사람이 먼저 내 이름을 기억해 줌","노래 랜덤 재생했는데 듣고 싶던 곡 바로 나옴","푹 자고 일어났는데 아직 한참 더 잘 수 있음","바쁜 줄 알았던 날에 느긋하게 차 한 잔 마실 시간이 생김"]
+let jackpot
 const result=document.querySelector('#result'),dialog=document.querySelector('dialog')
 let score=0
 result.onclick=()=>{
- const index=score%27
+ jackpot ??= Math.random()<1/27
+ let index=score%27
+ if(jackpot)index=19
+ else if(index===19){
+  index=Math.floor(score/27)%26
+  if(index>=19)index++
+ }
+ document.querySelector('#wish').classList.toggle('rainbow',jackpot)
  document.querySelector('#wish').textContent=fortunes[index]
- document.querySelector('#total').textContent='총 '+score+'점 · 27로 나눈 나머지 '+index
+ document.querySelector('#total').textContent='총 '+score+'점'
  dialog.showModal()
 }
 let year=2000

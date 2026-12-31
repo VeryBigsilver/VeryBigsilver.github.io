@@ -127,8 +127,14 @@ function celebrate(){
  const field=document.createElement('section')
  field.setAttribute('aria-hidden','true')
  field.innerHTML='<svg width="0" height="0"><defs><linearGradient id="rainbow" x2="1" y2=".5"><stop stop-color="#ff3555"/><stop offset=".25" stop-color="#ffaf20"/><stop offset=".4" stop-color="#ffef46"/><stop offset=".6" stop-color="#45ec99"/><stop offset=".8" stop-color="#55caff"/><stop offset="1" stop-color="#c57aff"/></linearGradient></defs></svg>'
- document.body.append(field)
- function resize(){field.style.top=result.getBoundingClientRect().bottom+'px'}
+ const upper=field.cloneNode(false)
+ upper.className='upper'
+ document.body.append(field,upper)
+ function resize(){
+  field.style.top=result.getBoundingClientRect().bottom+5+'px'
+  upper.style.bottom='calc(100% - '+document.querySelector('main > div').getBoundingClientRect().top+'px + 6px)'
+ }
+ new ResizeObserver(resize).observe(document.querySelector('main > div'))
  resize()
  addEventListener('resize',resize)
  for(let i=0;i<12;i++){
@@ -144,7 +150,9 @@ function celebrate(){
   paint()
   s.style.top=(lane*33+32)+'%'
   s.style.transform='translateY(-100%) scaleX('+direction+')'
-  field.append(s)
+  const above=i<6
+  const zone=above?upper:field
+  zone.append(s)
   s.onpointerdown=e=>{if(e.button===0)s.setPointerCapture(e.pointerId)}
   s.onclick=()=>{
    if(s.hidden)return
@@ -152,10 +160,10 @@ function celebrate(){
    pop(s,quiet)
    if(quiet)setTimeout(()=>{paint();s.hidden=false},1400)
   }
-  if(quiet){s.style.left=(5+Math.floor(i/3)*24+lane*2)+'%';continue}
+  if(quiet){s.style.left=(12+Math.floor((i%6)/3)*48+lane*4)+'%';continue}
   const duration=[8400,7200,6200][lane]
   const path=[{left:'-20%'},{left:'100%'}]
-  const walk=s.animate(direction===1?path:path.reverse(),{duration,iterations:Infinity,delay:-duration*((i/3*.75+.12)%1)})
+  const walk=s.animate(direction===1?path:path.reverse(),{duration,iterations:Infinity,delay:-duration*((Math.floor(i/3)*.5+.22+lane*.05+(above?0:.06))%1)})
   let cycle=0
   setInterval(()=>{
    const n=walk.effect.getComputedTiming().currentIteration
@@ -180,7 +188,9 @@ function celebrate(){
 <style>
 main{z-index:1}
 section,i{position:fixed;pointer-events:none}
-section{inset:50% 0 1%;overflow:hidden;container-type:size}
+section{inset:50% env(safe-area-inset-right) max(1%,env(safe-area-inset-bottom)) env(safe-area-inset-left);overflow:hidden;container-type:size}
+section.upper{top:max(1%,env(safe-area-inset-top))}
+@media(max-height:500px){main:has(#result:not([hidden])){font-size:min(34vw,35dvh)}}
 article::before{content:"";position:absolute;inset:-25% -7% -5%;min-height:44px;min-width:44px}
 article{pointer-events:auto;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;position:absolute;width:min(18cqw,30cqh,90px)}
 article svg{display:block}
